@@ -1,112 +1,133 @@
-# AI, explained for the Boise State community
+# AI for rural health: a guide for health science collaborators
 
-A practical introduction for students, faculty, staff, and researchers. No technical background required.
+A plain-language introduction to the AI concepts behind a proposed rural health research project. This guide is for clinicians, researchers, and health science partners; no computing background is required.
 
-Artificial intelligence can help people work with information, recognize patterns, and explore possible outcomes. This guide explains the main ideas in everyday language, shows where they might be useful on campus, and points out questions to ask before relying on a result. The examples are **illustrations**, not claims about tools Boise State currently uses.
+## The question we want to explore
 
-## Start here
+Rural hospitals may have limited resources and limited access to AI expertise. One possible research goal is to understand **which factors are associated with emergency department visits** and whether we can use available information to predict future visits accurately enough to support planning or care.
 
-- [What is AI?](#what-is-ai)
-- [Large language models (LLMs)](#large-language-models-llms)
-- [Open-source and open-weight LLMs](#open-source-and-open-weight-llms)
-- [AI agents](#ai-agents)
-- [Fine-tuning](#fine-tuning)
-- [Machine learning and classification](#machine-learning-and-classification)
-- [Prediction](#prediction)
-- [Federated learning](#federated-learning)
-- [Using AI responsibly](#using-ai-responsibly)
-- [Glossary and further reading](#glossary-and-further-reading)
+This is a proposed research direction, not a description of a validated clinical tool. The team will need to define the population, outcome, prediction time frame, data sources, and intended use with clinical and community partners. An association does not prove a factor causes an emergency visit, and a prediction does not explain why an individual will visit.
 
-## What is AI?
+## The big picture
 
-**Artificial intelligence (AI)** is a broad term for computer systems that perform tasks associated with human intelligence, such as recognizing patterns, working with language, and making predictions. Different kinds of AI solve different problems: a tool that sorts emails is not necessarily a chatbot.
+```text
+A research question shaped with health science partners
+                         ↓
+Data review + literature + clinical knowledge
+                         ↓
+Candidate factors and a clearly defined outcome
+                         ↓
+Traditional machine learning models make predictions
+                         ↓
+Test accuracy, fairness, and usefulness with clinical partners
+                         ↓
+Explore federated learning across participating hospitals
+```
 
-**Machine learning** is one approach to AI. Instead of writing a separate rule for every situation, people use examples to train a *model* to recognize patterns. A model's output is an estimate based on those patterns, so its usefulness depends on the data, the task, and how well it is tested.
+Language models and agents may help the team explore information and document its work. Statistical analysis and predictive models then need to test the proposed factors against appropriate data. Federated learning is a possible way for hospitals to collaborate on model training without routinely pooling their raw records. **Every stage requires human oversight, privacy protections, and evaluation.**
 
-Think of the relationship as: **AI → machine learning → some language models**. Not all AI is machine learning, and not all machine learning generates text.
+## 1. What is artificial intelligence?
 
-## Large language models (LLMs)
+**Artificial intelligence (AI)** is a broad name for computer systems that perform tasks such as recognizing patterns, working with language, or making predictions. AI is not one single tool.
 
-A **large language model** is trained on large amounts of text and other data to identify patterns in language. Given a prompt, it generates a response by predicting pieces of text in context. A chatbot is an interface that may use an LLM; the chatbot and the model are not the same thing.
+**Machine learning (ML)** is a way of building some AI systems: a computer learns patterns from examples instead of being given a rule for every situation. A *model* is the resulting system that uses those patterns to produce an output.
 
-**Campus example:** A staff member asks an approved assistant to turn a public event announcement into a shorter, more welcoming version. The staff member checks the dates, accessibility information, and tone before sharing it.
+A language model that summarizes a paper and a prediction model that estimates the likelihood of an emergency visit are both examples of AI, but they do different jobs and must be evaluated differently.
 
-LLMs can help draft, summarize, brainstorm, translate, and explain. They can also produce convincing mistakes, invent citations, reflect biases, or miss context. A fluent answer is not proof that an answer is correct. Ask for sources and check the original material. Do not enter student records, research data, or other sensitive information into a tool unless its use is authorized for that data.
+## 2. Large language models and frontier models
 
-**Try it:** “Explain machine learning to a first-year student using a library example. Then give me three questions I should ask about its limitations.”
+A **large language model (LLM)** is trained on large amounts of data to recognize patterns in language and generate responses. It can help summarize documents, explain concepts, draft text, and assist with code. It does not automatically know whether a statement is true and can produce confident errors or invented citations.
 
-## Open-source and open-weight LLMs
+A **frontier model** generally means a highly capable model near the leading edge of what is available. A hosted frontier model may be useful for complex research tasks, subject to funding, evaluation, contracts, and the data permissions for that service. Greater capability does not guarantee accuracy, clinical suitability, or privacy.
 
-Some model developers make a model's **weights**—the numerical values learned during training—available for others to download and run. These are often called *open-weight* models. Some projects also release code and other materials, but availability and license terms vary; downloadable weights alone do not necessarily mean a model is fully open source.
+**Possible role in this project:** Help a researcher summarize approved literature and suggest questions about factors that might be associated with emergency visits. A health science researcher checks the original papers, evaluates the suggestions, and decides which are worth studying. Suggestions are hypotheses—not established predictors or causes.
 
-**Campus example:** A research group could evaluate an available model on an approved university-managed computer to explore a specialized research task. Running it locally can offer more control over the environment, but it does not automatically make the system private or secure.
+## 3. Open-weight and local language models
 
-Before choosing one, check its license, computing requirements, updates, evaluation results, and how data is handled. Compare those tradeoffs with a hosted service, where a provider runs the model and access is usually through an app or API.
+Some models have publicly available **weights**, the numerical values learned during training. These are often called *open-weight models*. Licenses and access to training data and code differ, so open-weight does not always mean fully open source.
 
-## AI agents
+A **local model** runs on computing infrastructure controlled by the organization rather than requiring every request to be sent to an external model provider. Local deployment can give a team more control over data handling and customization. It still needs access controls, security, suitable hardware, maintenance, and testing. Running locally alone does not guarantee privacy or clinical readiness.
 
-An **AI agent** is a system that uses a model together with instructions and tools to work toward a goal, often over multiple steps. An agent might decide what information it needs, search approved sources, and draft a result. The tools and permissions given to it determine what actions it can take.
+A model may be used to help work with approved domain materials, for example, but its access to health information depends on the project's approvals and safeguards.
 
-**Campus example:** An agent could look through a set of public departmental pages and draft a comparison of event information. A person should review the sources and the draft before it is shared. If an agent can send messages or change records, those actions need appropriate permissions and oversight.
+## 4. Continued pretraining and fine-tuning
 
-An agent can misunderstand the goal, use outdated information, or make errors across several steps. Define its boundaries, keep people involved in consequential decisions, and test its work.
+**Continued pretraining (CPT)** takes an existing language model and trains it further on a collection of domain-specific material. For example, a team might continue training a local model on appropriately authorized health-domain text so it becomes more familiar with that language. Data quality, permission to use the material, computing costs, and evaluation all matter.
 
-## Fine-tuning
+**Fine-tuning** is additional training intended to adapt a model to a particular task or behavior, often using examples of desired inputs and outputs. For instance, a model might be fine-tuned to follow a particular document classification format.
 
-**Fine-tuning** means continuing to train an existing model on additional examples so its behavior is better suited to a particular task. For instance, examples of questions and preferred answers might help a model follow a consistent response format.
+These approaches change the model. They differ from giving a model instructions in a **prompt** or providing relevant documents for it to consult when answering. Neither continued pretraining nor fine-tuning guarantees factual accuracy, protects sensitive data by itself, or replaces clinical validation.
 
-**Campus example:** A team could evaluate whether fine-tuning a model on approved, representative examples improves how it classifies research abstracts. They would set aside separate examples for testing and compare the result with a simpler baseline.
+## 5. Agents: AI systems that use tools
 
-Fine-tuning changes the model; it is different from simply writing a better prompt or giving the model relevant documents to consult. It is not a guaranteed way to add current facts or eliminate errors. It also requires suitable data, permission to use it, and ongoing evaluation.
+An **AI agent** combines a model with instructions and tools to work toward a goal, potentially across several steps. Depending on its permissions, it might search approved documents, inspect a dataset's documentation, write code, or prepare a report.
 
-## Machine learning and classification
+**Possible role:** An agent could help assemble a list of candidate factors from approved literature and available data descriptions, then prepare a report for a researcher to review. A separate check might flag missing values, inconsistent units, or other data-quality issues. These checks must be designed and verified by the team; an agent can miss problems or introduce new ones.
 
-A **classification algorithm** learns to assign an item to a category based on examples. For example, an email filter might classify a message as “spam” or “not spam.”
+The team should limit what an agent can access and do, document its actions, and require people to review outputs and consequential actions. An agent's suggestions do not replace clinical expertise, statistical analysis, or institutional approval.
 
-**Campus example:** A team could train a classifier to sort anonymous feedback into topics such as dining, transportation, and facilities, helping staff see recurring themes. People would still check a sample because comments can fit multiple categories or be misunderstood.
+## 6. From possible factors to a research study
 
-A classifier can make **false positives** (assigning a category when it does not apply) and **false negatives** (missing a category that does apply). Evaluate both kinds of error, especially when mistakes affect people differently. A historical pattern can reflect past inequities rather than a fair decision rule.
+A **factor** is a characteristic or measurement a team wants to investigate. Depending on the question and available, approved data, candidates could include prior health-care use, travel distance, or other clinical and social characteristics. These are examples, not a claim that any particular factor predicts visits in a specific community.
 
-## Prediction
+A sensible process is to:
 
-A prediction estimates an unknown or future outcome from available information. It may be a number, a probability, or a category. For example, a model could estimate next week's demand for a campus service using historical usage and calendar information.
+1. Define the outcome: for example, whether a person has an emergency department visit within a specified period. Agree on when the prediction would be made and how it might be used.
+2. Review literature and consult clinicians, researchers, patients, and community partners to propose candidate factors.
+3. Check whether the data are available, permitted, reliable, representative, and known **at the time of prediction**. Using information recorded after the event can make a model appear misleadingly accurate; this is called *data leakage*.
+4. Study associations and test models using appropriate methods. Distinguish association from causation and consider missing data, confounding, and differences between hospitals.
+5. Review findings with domain experts, including whether the factors make sense and whether their use could cause harm or reinforce existing disparities.
 
-Predictions are not certainties and do not necessarily explain *why* something happens. Check how accurate a model is on data it has not seen, how its performance varies across groups and circumstances, and whether the conditions have changed since it was trained. A prediction about a person should not substitute for their voice or a human decision process.
+## 7. Classification and prediction
 
-## Federated learning
+A **classification model** predicts a category. For example, a research model might estimate whether an emergency visit will occur within a defined period: yes or no. A **prediction model** may instead output a probability, such as an estimated chance of a visit. Other models predict a number, such as the number of visits expected in a period.
 
-**Federated learning** is a way to train a shared model across multiple participating organizations or devices. Each participant trains using data held locally and shares model updates for a coordinating system to combine. The process can repeat over several rounds.
+A prediction is an estimate for a defined population and use. It does not mean an individual definitely will or will not visit the emergency department, and it should not be used on its own to deny care or make other consequential decisions.
 
-**Research example:** Several institutions might collaborate on a model while keeping their original research datasets at their respective sites. This can reduce the need to move raw records, but the updates can still reveal information in some circumstances. Privacy protections, agreements, security, and evaluation are still needed.
+Models can make different kinds of mistakes: a **false positive** predicts a visit that does not occur, while a **false negative** misses a visit that does occur. The consequences depend on how the prediction is used. A model can appear accurate overall while performing poorly for certain groups or at a particular hospital.
 
-## Using AI responsibly
+**Evaluation matters:** Compare against a simple baseline; test on data not used for training; check performance, calibration, and error patterns across relevant populations and sites; and validate in the intended setting before considering real-world use. Clinical partners should help decide whether any benefit justifies the risks and workload.
 
-Before using an AI tool for a university task, ask:
+## 8. Federated learning: learning across hospitals
 
-1. **Is it appropriate?** Does the task benefit from AI, and who could be affected by an error?
-2. **Is the data allowed?** Follow current Boise State policies, course rules, research agreements, and data-handling requirements. Use approved tools for the data involved.
-3. **Can I verify the result?** Check facts, calculations, citations, and the original sources. Test outputs with representative examples.
-4. **Is it fair and accessible?** Consider who might be excluded or harmed and whether the result works for people with different needs.
-5. **Who is accountable?** Keep a person responsible for decisions, disclose AI use when required, and provide a way to correct mistakes.
+In **federated learning**, participating hospitals or organizations train a shared model while keeping their raw data at their own sites. In a typical round, each site trains on its local data, sends a model update to a coordinator, and receives an updated shared model. The process repeats.
 
-For high-impact decisions involving people, seek appropriate institutional guidance and human review.
+```text
+Hospital A: local data → model update ┐
+Hospital B: local data → model update ├→ combine updates → shared model
+Hospital C: local data → model update ┘
+```
 
-## Glossary and further reading
+This approach may help organizations collaborate when pooling raw records is difficult. It does **not** make data automatically private: model updates can sometimes reveal information. The project would still need agreements, security and privacy protections, governance, technical infrastructure, and an assessment of whether federated learning is appropriate. Hospitals may collect data differently or serve different populations, so the shared model must be evaluated at each site as well as overall.
 
-- **Algorithm:** A procedure a computer follows to perform a task.
-- **Model:** A system that has learned patterns from data and uses them to produce an output.
-- **Training data:** Examples used to teach a model patterns.
-- **Prompt:** The instructions or information given to a generative AI system.
-- **Inference:** Using a trained model to produce an output for a new input.
-- **Hallucination:** An AI-generated statement that is incorrect or unsupported, sometimes presented confidently.
+## 9. Questions to discuss together
 
-Explore further:
+- What clinical or operational decision are we trying to support, and who benefits?
+- How exactly will we define an emergency visit, the population, and the prediction window?
+- Which factors are clinically meaningful, available at prediction time, and appropriate to use?
+- Whose data are missing or less representative, and how might that affect results?
+- What happens after a prediction, and what are the consequences of a wrong one?
+- What consent, institutional review, data-use agreements, security, and other approvals are needed?
+- How will each hospital and its community participate in design, evaluation, and governance?
+- What evidence would be needed before a tool could be considered for deployment?
 
-- [Elements of AI](https://www.elementsofai.com/) — a beginner-oriented introduction.
-- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) — approachable lessons and exercises.
+## A few terms to remember
+
+| Term | In everyday language |
+| --- | --- |
+| Model | A system that uses learned patterns to produce an output. |
+| Training | The process of adjusting a model using data. |
+| LLM | A language model that can generate and work with text. |
+| CPT | Continued pretraining of a model on additional domain material. |
+| Agent | A system that uses a model, instructions, and tools to pursue a task. |
+| Classification | Predicting a category, such as yes or no. |
+| Federated learning | Collaborative training that keeps raw data at participating sites. |
+| Validation | Testing whether a model works as intended in a relevant setting. |
+
+## Learn more
+
+- [Elements of AI](https://www.elementsofai.com/) — an introduction for beginners.
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) — lessons on machine learning concepts.
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — guidance on managing AI risks.
-- [Hugging Face: Large Language Models](https://huggingface.co/learn/llm-course/) — a more technical next step for language models.
 
----
-
-Have a suggestion or spotted an error? [Open an issue](https://github.com/mcb1510/AI_overview/issues) to help improve this guide.
+Questions or suggestions? [Open an issue](https://github.com/mcb1510/AI_overview/issues) so we can improve this resource together.
