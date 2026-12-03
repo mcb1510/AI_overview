@@ -22,4 +22,8 @@ During training, the model’s central task is to **predict the next token** in 
 
 The model might predict “green.” It compares its prediction with the token that actually came next in the training text and adjusts itself to make better predictions. By repeating this process across a huge number of examples, the model learns patterns in language—including how words relate to one another and how context affects what comes next.
 
+To help make these predictions, LLMs use a mechanism called **attention**. Attention helps the model consider which parts of the surrounding text are most relevant when processing a word or predicting what comes next.
+
+For example, in the sentence “The dog chased the ball because it was rolling,” attention helps the model connect “it” with “the ball.” This helps the model use context rather than looking at each word in isolation.
+
 When an LLM generates a response, it uses those learned patterns to predict one token at a time. Each new token is based on the text that came before it. This process allows the model to produce useful responses, but it can also generate information that sounds correct even when it is wrong.
