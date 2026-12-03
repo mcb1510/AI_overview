@@ -12,7 +12,7 @@ The text is then broken down into smaller units called **tokens** through a proc
 
 **Putting the scale in perspective:** The BabyLM project reports that the Chinchilla language model saw approximately **1.4 trillion words** during training. That is more than 10,000 words for every one word a 13-year-old has heard in their lifetime, according to the project. [Source: BabyLM](https://babylm.github.io/)
 
-![BabyLM comparison of language model training data and human language exposure](https://babylm.github.io/images/model_sizes.png)
+<img src="https://babylm.github.io/images/model_sizes.png" alt="BabyLM comparison of language model training data and human language exposure" width="450">
 
 The Llama example counts **tokens**, while the Chinchilla comparison counts **words**. These are related, but they are not the same measurement.
 
