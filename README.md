@@ -10,6 +10,12 @@ The text is then broken down into smaller units called **tokens** through a proc
 
 **How much data is that?** Meta reported that its Llama 3 language models were pretrained on more than **15 trillion tokens**. That’s 15,000,000,000,000 pieces of text used to help the models learn patterns in language. [Source: Meta](https://ai.meta.com/blog/meta-llama-3/)
 
+**Putting the scale in perspective:** The BabyLM project reports that the Chinchilla language model saw approximately **1.4 trillion words** during training. That is more than 10,000 words for every one word a 13-year-old has heard in their lifetime, according to the project. [Source: BabyLM](https://babylm.github.io/)
+
+![BabyLM comparison of language model training data and human language exposure](https://babylm.github.io/images/model_sizes.png)
+
+The Llama example counts **tokens**, while the Chinchilla comparison counts **words**. These are related, but they are not the same measurement.
+
 During training, the model’s central task is to **predict the next token** in a sequence. For example:
 
 > “The sky is blue and the grass is ___.”
