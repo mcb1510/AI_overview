@@ -1,9 +1,19 @@
-# What is Artificial Intelligence?
+# AI Overview
 
-Artificial intelligence, or **AI**, is technology that helps computers do tasks that usually require human thinking.
+## What are LLMs?
 
-For example, AI can recognize a face in a photo, translate a sentence, answer a question, or find patterns in information.
+Large language models (LLMs) are a type of deep learning model trained on immense amounts of data. They learn patterns in language that allow them to generate text and perform tasks such as answering questions, summarizing information, and writing content.
 
-Many AI systems learn from examples. For instance, if a computer sees many examples of cats and dogs, it can learn to tell them apart in new pictures. It may still make mistakes.
+Training starts with a massive amount of data—billions or trillions of words from books, articles, websites, code, and other text sources. Data scientists oversee the cleaning and preparation of this data to reduce errors, duplication, and undesirable content.
 
-AI can be a useful tool, but it does not think or understand things in the same way a person does. People need to check its results and decide how to use them.
+The text is then broken down into smaller units called **tokens** through a process called *tokenization*. A token can be a word, part of a word, a character, or a punctuation mark. Breaking text into tokens helps the model work with language, including words it has rarely or never seen before.
+
+**How much data is that?** Meta reported that its Llama 3 language models were pretrained on more than **15 trillion tokens**. That’s 15,000,000,000,000 pieces of text used to help the models learn patterns in language. [Source: Meta](https://ai.meta.com/blog/meta-llama-3/)
+
+During training, the model’s central task is to **predict the next token** in a sequence. For example:
+
+> “The sky is blue and the grass is ___.”
+
+The model might predict “green.” It compares its prediction with the token that actually came next in the training text and adjusts itself to make better predictions. By repeating this process across a huge number of examples, the model learns patterns in language—including how words relate to one another and how context affects what comes next.
+
+When an LLM generates a response, it uses those learned patterns to predict one token at a time. Each new token is based on the text that came before it. This process allows the model to produce useful responses, but it can also generate information that sounds correct even when it is wrong.
